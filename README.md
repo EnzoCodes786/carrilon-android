@@ -8,9 +8,11 @@ The complete game for phones and tablets: all 8 missions, 16 weapons, the bosses
 
 ## Install
 
-1. Copy `dist/Carillon.apk` to the phone (USB cable, cloud drive or a message to yourself).
-2. Open it there and allow "install unknown apps" for the app you opened it with.
-3. Or, with USB debugging on: `adb install -r dist/Carillon.apk`
+**[Download Carillon.apk](https://github.com/EnzoCodes786/carrilon-android/releases/latest/download/Carillon.apk)** (131 MB)
+
+1. Open this page on your phone and tap the download link above.
+2. Open the downloaded file and allow "install unknown apps" for the app you opened it with.
+3. Or, from a computer with USB debugging on: `adb install -r Carillon.apk`
 
 Needs Android 8.0 or newer, OpenGL ES 3.0 and about 200 MB of storage; 32-bit and 64-bit phones both work. No permissions, no internet, no adverts. 3 GB of memory or more is recommended.
 
