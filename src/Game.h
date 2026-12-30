@@ -15,7 +15,7 @@ public:
     explicit Game(const LaunchOptions& o) : opt(o), world(audio, fx, weapons) {}
     int Run();
 private:
-    enum class State { Menu, Missions, Settings, Credits, Confirm, Intro, Play, Reading, Paused, Outro, Debrief, Ending, Shop, Difficulty };
+    enum class State { Menu, Missions, Settings, Credits, Confirm, Intro, Play, Reading, Paused, Outro, Debrief, Ending, Shop, Difficulty, Layout };
     LaunchOptions opt; Settings cfg; Profile profile;
     TextureFactory textures; Renderer renderer; Particles fx; AudioManager audio; WeaponLibrary weapons; UIManager ui; World world; Autopilot bot;
     State state = State::Menu, settingsBack = State::Menu, shopBack = State::Menu; bool quit = false; float stateT = 0, fade = 1, fadeFlash = 0, toastT = 0, nameT = -1, saveNoteT = 0, clock = 0; std::string toast, saveNote; int nameItem = -1, reading = -1, newNames = 0, totalNames = 0; Snapshot checkpoint; bool wantCursor = true; std::vector<Shot> shots;

@@ -4,7 +4,7 @@
 #include "World.h"
 #include "LevelManager.h"
 
-enum class UiAction { None, NewGame, Continue, OpenMissions, OpenSettings, OpenCredits, Exit, Back, StartMission, Resume, Restart, SaveGame, MainMenu, NextMission, SettingsChanged, DisplayChanged, Upgrade, OpenShop, Difficulty };
+enum class UiAction { None, NewGame, Continue, OpenMissions, OpenSettings, OpenCredits, Exit, Back, StartMission, Resume, Restart, SaveGame, MainMenu, NextMission, SettingsChanged, DisplayChanged, Upgrade, OpenShop, Difficulty, OpenControls };
 
 class UIManager {
 public:

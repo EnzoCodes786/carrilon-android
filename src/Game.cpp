@@ -105,7 +105,7 @@ std::vector<Shot> Game::EndingShots(int c) const { // reuses the camera moves of
 
 Input Game::ReadInput(float dt) {
     if (opt.bot) { Input in = bot.Think(world, dt); world.player.god = true; return in; }
-    float k = 0.0031f * cfg.sensitivity * Mix(1, Def(world.player.arms.cur).adsFov, world.player.ads); pad.Layout(GetScreenWidth(), GetScreenHeight(), ui.Scale(), ui.SidePad());
+    float k = 0.0031f * cfg.sensitivity * Mix(1, Def(world.player.arms.cur).adsFov, world.player.ads); pad.Layout(GetScreenWidth(), GetScreenHeight(), ui.Scale(), ui.SidePad(), cfg.touch);
     Input in = wheelOn || powerOn ? Input{} : pad.Read(dt, ui.prompt, ui.weaponPanel, k); if (cfg.invertY) in.look.y = -in.look.y; AimAssist(in, dt); return in;
 }
 // A thumb is less exact than a mouse. Near a visible enemy the view turns more slowly. Raising the sights swings them onto an
@@ -230,7 +230,8 @@ void Game::DrawUi(float dt) {
     case State::Shop: { // during a mission it trades with the running attempt, otherwise with the saved profile
         bool live = shopBack == State::Paused; auto r = ui.Shop(audio, live ? world.points : profile.credits, live ? world.powers : profile.powers); if (r == UiAction::Upgrade && !live) SaveSystem::Save(profile); if (r == UiAction::Back) Go(shopBack); break; }
     case State::Missions: { auto r = ui.MissionSelect(profile, audio, pick); if (r == UiAction::Back) Go(State::Menu); else if (r == UiAction::StartMission) { newNames = 0; LoadMission(pick, nullptr, true); } break; }
-    case State::Settings: { auto r = ui.SettingsMenu(cfg, audio, settingsBack == State::Paused); if (r == UiAction::SettingsChanged) { if (renderer.builtQuality != cfg.quality) { PaceReset(true); } ApplySettings(); SaveSystem::Save(cfg); } if (r == UiAction::Back) Go(settingsBack); break; }
+    case State::Settings: { auto r = ui.SettingsMenu(cfg, audio, settingsBack == State::Paused); if (r == UiAction::SettingsChanged) { if (renderer.builtQuality != cfg.quality) { PaceReset(true); } ApplySettings(); SaveSystem::Save(cfg); } if (r == UiAction::OpenControls) Go(State::Layout); if (r == UiAction::Back) Go(settingsBack); break; }
+    case State::Layout: { pad.Layout(GetScreenWidth(), GetScreenHeight(), ui.Scale(), ui.SidePad(), cfg.touch); auto r = pad.Edit(cfg.touch); if (r != Controls::EditResult::None) SaveSystem::Save(cfg); if (r == Controls::EditResult::Done) Go(State::Settings); break; }
     case State::Credits: if (ui.Credits(audio, stateT) == UiAction::Back) Go(State::Menu); break;
     case State::Intro: case State::Outro: case State::Ending: {
         float t = stateT, total = CameraController::Length(shots); const char* txt = ""; float a = 0, acc = 0; for (auto& s : shots) { if (t < acc + s.time) { txt = s.text.c_str(); float u = t - acc; a = Smooth(u * 1.6f) * Smooth((s.time - u) * 1.8f); break; } acc += s.time; }
@@ -254,8 +255,8 @@ void Game::Frame(float dt) {
     switch (state) {
     case State::Play: UpdatePlay(dt); first = state == State::Play || state == State::Paused || state == State::Reading; break;
     case State::Paused: case State::Reading: first = true; paused = true; break;
-    case State::Settings: case State::Shop: case State::Difficulty:
-        if ((state == State::Settings && settingsBack == State::Paused) || (state == State::Shop && shopBack == State::Paused)) { first = true; paused = true; break; }
+    case State::Settings: case State::Layout: case State::Shop: case State::Difficulty:
+        if (((state == State::Settings || state == State::Layout) && settingsBack == State::Paused) || (state == State::Shop && shopBack == State::Paused)) { first = true; paused = true; break; }
         if (state == State::Shop && shopBack == State::Debrief) { world.camera.Cinematic(shots.empty() ? world.level.intro : shots, 2); idle(); break; }
         [[fallthrough]];
     case State::Menu: case State::Missions: case State::Credits: case State::Confirm: { static float a = 0; a += dt; Shot s{V3(5.2f, 3.0f, 24), V3(3.4f, 4.2f, -6), V3(-1, 7.0f, -40), V3(-2, 9.0f, -60), 60, ""}; world.camera.Cinematic({s}, 30 - 30 * cosf(a * 0.05f)); idle(); break; }

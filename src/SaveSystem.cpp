@@ -98,10 +98,14 @@ bool SaveSystem::Load(Profile& p) {
 }
 bool SaveSystem::Save(const Settings& s) {
     std::ostringstream o; o << "width=" << s.width << "\nheight=" << s.height << "\nfullscreen=" << s.fullscreen << "\nvsync=" << s.vsync << "\ngraphics=" << s.quality << "\ndifficulty=" << s.difficulty << "\nsensitivity=" << s.sensitivity << "\ninvert_y=" << s.invertY << "\nfov=" << s.fov << "\nmaster=" << s.master << "\nmusic=" << s.music << "\nsfx=" << s.sfx << "\nsubtitles=" << s.subtitles << "\naim_assist=" << s.aimAssist << "\n";
+    for (int i = 0; i < TouchLayout::N; i++) { const auto& p = s.touch.at[i]; o << "touch_" << kTouchKeys[i] << "=" << p.moved << " " << (int)roundf(p.x * 10000) << " " << (int)roundf(p.y * 10000) << " " << (int)roundf(p.size * 100) << "\n"; }
+    o << "touch_fire2_shown=" << s.touch.fire2 << "\n";
     return WriteFile(Paths::Save("settings.ini"), "# CARILLON settings\n", o.str());
 }
 void SaveSystem::Load(Settings& s) {
     KV kv; ReadFile(Paths::Save("settings.ini"), kv); Reader r{kv}; // hand-edited settings are fine, values are clamped
     s.width = r.I("width", s.width, 640, 7680); s.height = r.I("height", s.height, 360, 4320); s.fullscreen = r.I("fullscreen", s.fullscreen, 0, 1); s.vsync = r.I("vsync", s.vsync, 0, 1); s.quality = kv.count("graphics") ? r.I("graphics", s.quality, 0, 4) : kv.count("quality") ? r.I("quality", 1, 0, 3) + 1 : s.quality; s.difficulty = r.I("difficulty", s.difficulty, 0, 3); s.invertY = r.I("invert_y", s.invertY, 0, 1); s.subtitles = r.I("subtitles", s.subtitles, 0, 1);
     s.aimAssist = r.I("aim_assist", s.aimAssist, 0, 2); s.sensitivity = std::clamp(r.F("sensitivity", s.sensitivity), 0.1f, 4.0f); s.fov = std::clamp(r.F("fov", s.fov), 60.0f, 110.0f); s.master = Sat(r.F("master", s.master)); s.music = Sat(r.F("music", s.music)); s.sfx = Sat(r.F("sfx", s.sfx));
+    for (int i = 0; i < TouchLayout::N; i++) { auto v = r.L(std::string("touch_") + kTouchKeys[i]); if (v.size() == 4) s.touch.at[i] = {v[0] != 0, Sat(v[1] / 10000.0f), Sat(v[2] / 10000.0f), std::clamp(v[3] / 100.0f, 0.6f, 1.8f)}; }
+    s.touch.fire2 = r.I("touch_fire2_shown", s.touch.fire2, 0, 1);
 }

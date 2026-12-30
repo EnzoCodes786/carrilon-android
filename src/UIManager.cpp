@@ -79,7 +79,7 @@ UiAction UIManager::MissionSelect(const Profile& p, AudioManager& a, int& m) {
     return r;
 }
 UiAction UIManager::SettingsMenu(Settings& c, AudioManager& a, bool) {
-    DrawRectangleRec({0, 0, (float)W, (float)H}, WithAlpha(INK, 0.8f)); float x = 90 * s + pad, y = 56 * s, w = (W - 2 * x - 40 * s) / 2, h = 132 * s; Text(title, "Settings", x, y, 60, BONE, 0, 4); y += 120 * s; Nav(11, a); rowH = 112; UiAction r = UiAction::None; float d; int row = 0;
+    DrawRectangleRec({0, 0, (float)W, (float)H}, WithAlpha(INK, 0.8f)); float x = 90 * s + pad, y = 56 * s, w = (W - 2 * x - 40 * s) / 2, h = 132 * s; Text(title, "Settings", x, y, 60, BONE, 0, 4); y += 120 * s; Nav(12, a); rowH = 112; UiAction r = UiAction::None; float d; int row = 0;
     auto adj = [&](const char* n, const char* v) { float xx = x + (row > 4) * (w + 40 * s), yy = y + row % 5 * h, mid = yy + rowH * 0.5f * s, u = 12 * s; row++; Item(n, xx, yy, w, a); Text(body, v, xx + w * 0.77f, yy + (rowH - 42) / 2 * s, 36, BRONZE, 1, 1); float l = xx + w * 0.61f, rr = xx + w * 0.94f; DrawTriangle({l - u, mid}, {l + u * 0.6f, mid + u}, {l + u * 0.6f, mid - u}, BONE); DrawTriangle({rr + u, mid}, {rr - u * 0.6f, mid - u}, {rr - u * 0.6f, mid + u}, BONE); return (float)Adjust(xx, yy, w); };
     static const char* ql[] = {"Very low", "Low", "Medium", "High", "Ultra"}; static const char* as[] = {"Off", "Normal", "Strong"}; auto onoff = [](bool b) { return b ? "On" : "Off"; };
     auto pct = [](float v) { return TextFormat("%d%%", (int)roundf(v * 100)); };
@@ -94,7 +94,7 @@ UiAction UIManager::SettingsMenu(Settings& c, AudioManager& a, bool) {
     if ((d = adj("Effects volume", pct(c.sfx)))) { c.sfx = Sat(c.sfx + d * 0.05f); r = UiAction::SettingsChanged; }
     if ((d = adj("Subtitles", onoff(c.subtitles)))) { c.subtitles = !c.subtitles; r = UiAction::SettingsChanged; }
     rowH = 100; bool back = Item("Back", x, H - 156 * s, 430 * s, a);
-    Text(body, "Tap the arrows to change a value.", x + 470 * s, H - 124 * s, 30, DIM, 0, 0.6f);
+    if (Item("Move the touch controls", x + 470 * s, H - 156 * s, 560 * s, a)) r = UiAction::OpenControls;
     if (back || Touch::Back()) r = UiAction::Back;
     return r;
 }

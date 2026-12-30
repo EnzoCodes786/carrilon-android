@@ -23,6 +23,7 @@ Needs Android 8.0 or newer, OpenGL ES 3.0 and about 200 MB of storage; 32-bit an
 | Left side of the screen | Move. The stick appears under the thumb; push it past its rim to run |
 | Drag on the right side | Look around |
 | Bullet | Fire. Hold it and every weapon keeps firing, single-shot ones too, each at its own rate. Drag while holding to aim |
+| Second bullet, on the left | Fire 2: the same trigger for the other hand. It can be hidden |
 | Crosshair | Aim down the sights, on and off |
 | Double arrow up / arrow down | Jump / crouch, on and off |
 | Curved arrow, grenade, knife, lamp | Reload (an empty weapon reloads by itself), throw a grenade, stab, torch |
@@ -31,6 +32,8 @@ Needs Android 8.0 or newer, OpenGL ES 3.0 and about 200 MB of storage; 32-bit an
 | In the wheel | Tap a category, tap it again for its next weapon, tap the middle to equip |
 | Lightning | Powers: time slows down, tap one to use it |
 | Pause button or Back | Pause menu |
+
+**Your own layout:** Settings > Move the touch controls (also from the pause menu). Drag any button or the movement stick to where you want it, make it smaller or bigger, and turn Fire 2 on or off. Controls that overlap get a red ring. The layout is saved at once; Reset all brings the original back.
 
 Aim assist (Off, Normal, Strong in Settings) slows the view near an enemy, swings the sights onto a close target when you start to aim, follows it, and bends a shot that would just miss. The crosshair turns red on an enemy. It never fires for you.
 
@@ -96,7 +99,7 @@ The first build creates `carillon-test.keystore`. Android accepts an update only
 
 | Folder | Holds |
 |---|---|
-| `src/` | The game. `Touch.cpp` and `Powers.h` are new here; `Game.cpp`, `UIManager.cpp`, `Hud.cpp`, `Renderer.cpp`, `ScanLibrary.cpp` and `SaveSystem.cpp` differ from the PC version |
+| `src/` | The game. `Touch.cpp`, `TouchLayout.h` and `Powers.h` are new here; `Game.cpp`, `UIManager.cpp`, `Hud.cpp`, `Renderer.cpp`, `ScanLibrary.cpp` and `SaveSystem.cpp` differ from the PC version |
 | `java/` | A small activity: full screen, screen stays on, 60 Hz |
 | `raylib/` | raylib 5.5. Changes are marked `CARILLON` |
 | `assets/` | Textures as ETC2, models, fonts, OpenGL ES shaders |

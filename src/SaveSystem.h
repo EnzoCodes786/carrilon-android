@@ -3,12 +3,14 @@
 #include "MissionManager.h"
 #include "Player.h"
 #include "Powers.h"
+#include "TouchLayout.h"
 
 struct Settings {
     int width = 1920, height = 1080; bool fullscreen = false, vsync = true, invertY = false, subtitles = true;
     int aimAssist = 1;                    // 0 off, 1 normal, 2 strong
     int quality = 2, difficulty = 1;      // quality: 0 very low, 1 low, 2 medium, 3 high, 4 ultra; difficulty: see kDifficulty
     float sensitivity = 1, fov = 80, master = 0.8f, music = 0.7f, sfx = 0.9f;
+    TouchLayout touch;
 };
 struct Profile {
     int unlocked = 0;                     // highest mission available, 0 = no campaign yet

@@ -1,6 +1,7 @@
 // Touch.h - fingers on the screen, the Back button, and the on-screen controls.
 #pragma once
 #include "Input.h"
+#include "TouchLayout.h"
 #include <functional>
 
 struct Finger {
@@ -22,15 +23,18 @@ extern std::function<void(bool)> gOnFocus;
 
 class Controls {
 public:
-    enum Id { FIRE, AIM, JUMP, CROUCH, RELOAD, GRENADE, KNIFE, TORCH, USE, PAUSE, POWER, WEAPON, COUNT, STICK, LOOK };
+    enum Id { FIRE, AIM, JUMP, CROUCH, RELOAD, GRENADE, KNIFE, TORCH, USE, PAUSE, POWER, FIRE2, WEAPON, COUNT, STICK, LOOK };
     struct Button { Vector2 c{}; float r = 0; bool held = false, hit = false, on = false, show = true; };
     Button b[COUNT];
     bool openWheel = false;            // this frame: the weapon panel was tapped
-    void Layout(int w, int h, float scale, float pad);
+    void Layout(int w, int h, float scale, float pad, const TouchLayout& t);
     // prompt: where the "use" text is drawn, or empty. panel: the weapon panel.
     Input Read(float dt, Rectangle prompt, Rectangle panel, float lookScale);
     void Draw(bool labels, bool grenades, bool powers) const;
+    enum class EditResult { None, Changed, Done };
+    EditResult Edit(TouchLayout& t);   // the screen where controls are dragged into place; draws itself. Call Layout first
     void Reset();                      // new life: nothing toggled
 private:
-    float s = 1; int W = 0, H = 0; Vector2 stickAt{}, knob{}, rest{}; bool stick = false, sprint = false, crouch = false, aim = false; float weaponHeld = -1;
+    float s = 1; int W = 0, H = 0; float stickR = 125; Vector2 stickAt{}, knob{}, rest{}; bool stick = false, sprint = false, crouch = false, aim = false; float weaponHeld = -1;
+    bool editing = false; int picked = FIRE2; Vector2 grab{}, barAt{-1, -1};
 };
